@@ -17,6 +17,8 @@ Built with ❤️ by Path Integral Institute
 
 # 🌟 MCPM - Model Context Protocol Manager
 
+The code that builds this repository was written with AI tools. No model output is used as legal text.
+
 MCPM is an open source CLI tool for managing MCP servers. It provides a simplified global configuration approach where you install servers once and organize them with profiles, then integrate them into any MCP client. Features include server discovery through a central registry, direct execution, sharing capabilities, and client integration tools.
 
 Demo is showing outdated v1 commands, new demo is baking ...
@@ -46,6 +48,7 @@ MCPM v2.0 provides a simplified approach to managing MCP servers with a global c
 - 🚀 **Direct Execution**: Run servers over stdio or HTTP for testing
 - 🌐 **Public Sharing**: Share servers through secure tunnels
 - 🎛️ **Client Integration**: Manage configurations for Claude Desktop, Cursor, Windsurf, and more
+- 🤖 **AI Agent Friendly**: Non-interactive CLI with comprehensive automation support and [llm.txt](llm.txt) guide
 - 💻 **Beautiful CLI**: Rich formatting and interactive interfaces
 - 📊 **Usage Analytics**: Monitor server usage and performance
 
@@ -144,6 +147,45 @@ mcpm migrate                  # Migrate from v1 to v2 configuration
 ### 📚 Registry
 
 The MCP Registry is a central repository of available MCP servers that can be installed using MCPM. The registry is available at [mcpm.sh/registry](https://mcpm.sh/registry).
+
+## 🤖 AI Agent Integration
+
+Every interactive command has a non-interactive alternative using CLI parameters and environment variables.
+
+### 🔧 Non-Interactive Mode
+
+Set environment variables to enable full automation:
+
+```bash
+export MCPM_NON_INTERACTIVE=true  # Disable all interactive prompts
+export MCPM_FORCE=true            # Skip confirmations
+export MCPM_JSON_OUTPUT=true      # JSON output for parsing
+```
+
+### 📋 LLM.txt Guide
+
+- Complete command reference with parameters and examples
+- Environment variable usage patterns
+- Best practices for automation
+- Error handling and troubleshooting
+- Batch operation patterns
+
+The llm.txt file is automatically generated from the CLI structure and kept up-to-date with each release.
+
+### ⚡ Example Usage
+
+```bash
+# Server management
+mcpm new myserver --type stdio --command "python -m server" --force
+mcpm edit myserver --env "API_KEY=secret" --force
+
+# Profile management  
+mcpm profile edit web-dev --add-server myserver --force
+mcpm profile run web-dev --port 8080
+
+# Client integration
+mcpm client edit cursor --add-profile web-dev --force
+```
 
 ## 🗺️ Roadmap
 
